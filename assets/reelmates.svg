@@ -4,7 +4,6 @@
       <stop offset="0" stop-color="#040405"/>
       <stop offset="1" stop-color="#0b0b0d"/>
     </linearGradient>
-    <clipPath id="avatarClip"><circle cx="112" cy="150" r="76"/></clipPath>
   </defs>
   <rect width="1000" height="184" rx="18" fill="url(#bg)"/>
   <rect x="0.5" y="0.5" width="999" height="183" rx="18" fill="none" stroke="#232326"/>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="190" viewBox="0 0 1000 190" role="img" aria-label="Two iron lanterns hanging from chains, swaying, with a warm glow">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#b4470f" stop-opacity="0.92"/>
+      <stop offset="0.5" stop-color="#ff9a3c" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#e2732c" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff9a3c" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="#c24a12" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#8f1d1d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a4441"/>
+      <stop offset="0.5" stop-color="#16151a"/>
+      <stop offset="1" stop-color="#2a262a"/>
+    </linearGradient>
+    <g id="lantern">
+      <path d="M-6 4a6 6 0 0 1 12 0" fill="none" stroke="#5a524c" stroke-width="1.4"/>
+      <path d="M-17 17L0 5L17 17Z" fill="url(#iron)" stroke="#4a4441" stroke-width="0.8" stroke-linejoin="round"/>
+      <rect x="-12.5" y="17" width="25" height="34" rx="2" fill="url(#glass)"/>
+      <ellipse cx="0" cy="38" rx="5" ry="6.5" fill="#fff0cf" opacity="0.95"/>
+      <ellipse cx="0" cy="38" rx="2.4" ry="3.6" fill="#fffdf4"/>
+      <rect x="-12.5" y="17" width="25" height="34" rx="2" fill="none" stroke="#1b191d" stroke-width="1.6"/>
+      <path d="M-6 17V51M0 17V51M6 17V51" stroke="#1b191d" stroke-width="1" opacity="0.75"/>
+      <path d="M-12.5 34H12.5" stroke="#1b191d" stroke-width="0.9" opacity="0.6"/>
+      <path d="M-15 51H15L12 58H-12Z" fill="url(#iron)" stroke="#4a4441" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M-12.5 17H-12.5" stroke="#8a6a4c" stroke-width="1"/>
+    </g>
+  </defs>
+
+  <!-- lantern, left -->
+  <g transform="translate(146 0)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-3.4 0 0;3.4 0 0;-3.4 0 0" dur="5.4s" repeatCount="indefinite"/>
+      <ellipse cx="0" cy="60" rx="86" ry="70" fill="url(#halo)">
+        <animate attributeName="opacity" values="0.75;1;0.8;1;0.75" dur="3.7s" repeatCount="indefinite"/>
+      </ellipse>
+      <line x1="0" y1="0" x2="0" y2="62" stroke="#35322f" stroke-width="1.2"/>
+      <circle cx="0" cy="10" r="1.6" fill="none" stroke="#4a4441" stroke-width="0.9"/>
+      <circle cx="0" cy="22" r="1.6" fill="none" stroke="#4a4441" stroke-width="0.9"/>
+      <circle cx="0" cy="34" r="1.6" fill="none" stroke="#4a4441" stroke-width="0.9"/>
+      <circle cx="0" cy="46" r="1.6" fill="none" stroke="#4a4441" stroke-width="0.9"/>
+      <circle cx="0" cy="57" r="1.6" fill="none" stroke="#4a4441" stroke-width="0.9"/>
+      <use href="#lantern" transform="translate(0 64)"/>
+    </g>
+  </g>
+
+  <!-- lantern, right, longer chain -->
+  <g transform="translate(858 0)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="2.6 0 0;-2.6 0 0;2.6 0 0" dur="6.6s" repeatCount="indefinite"/>
+      <ellipse cx="0" cy="96" rx="70" ry="72" fill="url(#halo)">
+        <animate attributeName="opacity" values="1;0.72;0.95;1" dur="4.3s" repeatCount="indefinite"/>
+      </ellipse>
+      <line x1="0" y1="0" x2="0" y2="98" stroke="#35322f" stroke-width="1.2"/>
+      <circle cx="0" cy="12" r="1.6" fill="none" stroke="#4a4441" stroke-width="0.9"/>
+      <circle cx="0" cy="30" r="1.6" fill="none" stroke="#4a4441" stroke-width="0.9"/>
+      <circle cx="0" cy="48" r="1.6" fill="none" stroke="#4a4441" stroke-width="0.9"/>
+      <circle cx="0" cy="66" r="1.6" fill="none" stroke="#4a4441" stroke-width="0.9"/>
+      <circle cx="0" cy="84" r="1.6" fill="none" stroke="#4a4441" stroke-width="0.9"/>
+      <use href="#lantern" transform="translate(0 100) scale(0.86)"/>
+    </g>
+  </g>
+
+  <!-- drifting embers -->
+  <circle cx="352" cy="120" r="1.4" fill="#ff9a3c" opacity="0.5">
+    <animate attributeName="cy" values="130;74;130" dur="26s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.55;0" dur="26s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="636" cy="96" r="1.1" fill="#ffb066" opacity="0.4">
+    <animate attributeName="cy" values="112;58;112" dur="34s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.45;0" dur="34s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="500" cy="150" r="0.9" fill="#c9c3bb" opacity="0.25">
+    <animate attributeName="cy" values="160;96;160" dur="40s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.3;0" dur="40s" repeatCount="indefinite"/>
+  </circle>
+</svg>

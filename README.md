@@ -1,8 +1,10 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="Black and white silhouettes behind frosted glass — Fatir Imtaz, junior programmer" width="100%" />
+  <img src="assets/banner.gif" alt="An old television drowned in static, alone in the dark" width="560" />
 </div>
 
-<br />
+<div align="center">
+  <img src="assets/lanterns.svg" alt="" width="100%" />
+</div>
 
 ### about
 
@@ -16,7 +18,13 @@ Libraries. Always libraries.
 
 ### stack
 
-TypeScript · React · Node · Three.js · Vite · Cloudflare Workers · SQLite
+TypeScript · Python · React · Node · Three.js · Vite · Cloudflare Workers · SQLite
+
+<br />
+
+### interests
+
+Machine learning and cybersecurity. One teaches a model to see. The other finds out what it refuses to.
 
 <br />
 
@@ -40,7 +48,9 @@ TypeScript · React · Node · Three.js · Vite · Cloudflare Workers · SQLite
   </a>
 </div>
 
-<br />
+<div align="center">
+  <img src="assets/crows.svg" alt="" width="100%" />
+</div>
 
 <div align="center">
   <sub>the build passes. that doesn't mean it's safe.</sub>

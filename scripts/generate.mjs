@@ -57,13 +57,6 @@ const gql = async (query, variables) => {
 
 const fmt = (n) => new Intl.NumberFormat("en", { notation: n >= 10000 ? "compact" : "standard" }).format(n);
 
-async function avatarDataUri() {
-  const res = await fetch(`https://github.com/${login}.png?size=460`);
-  if (!res.ok) throw new Error(`avatar -> ${res.status}`);
-  const bytes = Buffer.from(await res.arrayBuffer());
-  return `data:image/png;base64,${bytes.toString("base64")}`;
-}
-
 function card(width, height, inner) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
   <defs>
@@ -71,7 +64,6 @@ function card(width, height, inner) {
       <stop offset="0" stop-color="${C.bg}"/>
       <stop offset="1" stop-color="${C.card}"/>
     </linearGradient>
-    <clipPath id="avatarClip"><circle cx="112" cy="150" r="76"/></clipPath>
   </defs>
   <rect width="${width}" height="${height}" rx="18" fill="url(#bg)"/>
   <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="18" fill="none" stroke="${C.border}"/>
@@ -80,30 +72,27 @@ ${inner}
 `;
 }
 
-function statsCard({ user, avatar, repos, stars, commitsYear, languages }) {
-  const joined = new Date(user.created_at).toLocaleDateString("en", { month: "short", year: "numeric" });
-  const bio = (user.bio || "").length > 64 ? `${user.bio.slice(0, 61)}…` : user.bio || "";
-  const place = [user.location, `on GitHub since ${joined}`].filter(Boolean).join(" · ");
+function statsCard({ user, repos, stars, commitsYear, languages }) {
   const total = languages.reduce((sum, l) => sum + l.bytes, 0) || 1;
   const top = languages.slice(0, 5);
 
-  let x = 220;
+  let x = 36;
   const bar = [];
   for (const language of top) {
-    const width = Math.max(6, Math.round((language.bytes / total) * 720));
-    bar.push(`<rect x="${x}" y="358" width="${width}" height="12" rx="6" fill="${language.color}"/>`);
+    const width = Math.max(6, Math.round((language.bytes / total) * 928));
+    bar.push(`<rect x="${x}" y="170" width="${width}" height="12" rx="6" fill="${language.color}"/>`);
     x += width;
   }
 
   const legend = top
     .map((language, index) => {
-      const lx = 220 + (index % 3) * 250;
-      const ly = 398 + Math.floor(index / 3) * 24;
+      const lx = 36 + (index % 3) * 316;
+      const ly = 208 + Math.floor(index / 3) * 24;
       const pct = ((language.bytes / total) * 100).toFixed(1);
       return `<g>
     <circle cx="${lx}" cy="${ly - 4}" r="5" fill="${language.color}"/>
     <text x="${lx + 14}" y="${ly}" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.text}">${esc(language.name)}</text>
-    <text x="${lx + 130}" y="${ly}" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">${pct}%</text>
+    <text x="${lx + 150}" y="${ly}" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">${pct}%</text>
   </g>`;
     })
     .join("\n");
@@ -116,29 +105,19 @@ function statsCard({ user, avatar, repos, stars, commitsYear, languages }) {
   ]
     .map(
       (stat, index) => `<g>
-    <text x="${220 + index * 200}" y="268" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="${C.text}">${stat.value}</text>
-    <text x="${220 + index * 200}" y="292" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">${stat.label}</text>
+    <text x="${36 + index * 232}" y="74" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="700" fill="${C.text}">${stat.value}</text>
+    <text x="${36 + index * 232}" y="98" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">${stat.label}</text>
   </g>`,
     )
     .join("\n");
 
-  const inner = `  <circle cx="112" cy="150" r="80" fill="${C.bg}" stroke="${C.border}"/>
-  <image href="${avatar}" x="36" y="74" width="152" height="152" clip-path="url(#avatarClip)"/>
-  <circle cx="112" cy="150" r="76" fill="none" stroke="${C.green}" stroke-width="2" opacity="0.6"/>
-
-  <text x="220" y="106" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="700" fill="${C.text}">${esc(user.name || login)}</text>
-  <text x="220" y="132" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="${C.blue}">@${esc(login)}</text>
-  <text x="220" y="162" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="${C.muted}">${esc(bio)}</text>
-  <text x="220" y="188" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">${esc(place)}</text>
-
-  <line x1="36" y1="222" x2="964" y2="222" stroke="${C.border}"/>
-${stats}
-  <line x1="36" y1="322" x2="964" y2="322" stroke="${C.border}"/>
-  <text x="220" y="348" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">Most used languages</text>
+  const inner = `${stats}
+  <line x1="36" y1="128" x2="964" y2="128" stroke="${C.border}"/>
+  <text x="36" y="154" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">Most used languages</text>
 ${bar.join("\n")}
 ${legend}`;
 
-  return card(1000, 428, inner);
+  return card(1000, 244, inner);
 }
 
 function calendarCard({ contributions }) {
@@ -250,7 +229,7 @@ ${body}
 }
 
 async function main() {
-  const [user, repos, contributionsData, avatar] = await Promise.all([
+  const [user, repos, contributionsData] = await Promise.all([
     api(`/users/${login}`),
     api(`/users/${login}/repos?per_page=100&type=owner&sort=pushed`),
     gql(
@@ -268,7 +247,6 @@ async function main() {
       }`,
       { login },
     ),
-    avatarDataUri(),
   ]);
 
   const publicRepos = repos.filter((repo) => !repo.private);
@@ -326,7 +304,6 @@ async function main() {
     "assets/stats.svg",
     statsCard({
       user,
-      avatar,
       repos: user.public_repos,
       stars,
       commitsYear: collection.totalCommitContributions,
