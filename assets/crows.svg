@@ -10,20 +10,20 @@
       <stop offset="0" stop-color="#8f1d1d" stop-opacity="0.18"/>
       <stop offset="1" stop-color="#8f1d1d" stop-opacity="0"/>
     </radialGradient>
-    <g id="crow" fill="#a8a198" color="#a8a198">
+    <g id="crow" fill="#8d867d" color="#8d867d">
       <path d="M18 23.4L0.5 35.6L5.6 26.2L1.4 19.8Z"/>
       <path d="M13.6 25C10 21 11 14.6 16.8 11.6C21 9.6 26 9.4 30 10.2C32 6.8 35.4 4 40 4C44.6 4 47.8 6.8 49.8 9.2L59 11.2L50 13.6C52 16.8 51 21.2 47.4 24.2C42 28.6 23 29.4 17.4 26.2Z"/>
-      <path d="M20.4 13.6C27.6 11.2 37.4 12.8 40.4 17.2C35 22.8 24 23.8 18.8 20.2Z" fill="#8b847b"/>
-      <path d="M19 20.6L5 27.4L13.6 23.8Z" fill="#8b847b"/>
+      <path d="M20.4 13.6C27.6 11.2 37.4 12.8 40.4 17.2C35 22.8 24 23.8 18.8 20.2Z" fill="#7a746c"/>
+      <path d="M19 20.6L5 27.4L13.6 23.8Z" fill="#7a746c"/>
       <path d="M31 27.4L31 33.6M36 26.8L36.2 33.4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
       <path d="M29 33.6H32.8M34.2 33.4H38" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
       <circle cx="46.4" cy="7.2" r="1" fill="#8f1d1d"/>
     </g>
     <g id="crowFlying">
-      <path d="M18 22C14 20 10 15 3 8C9 10 14 12 20 17Z" fill="#8b847b"/>
-      <path d="M22 22C26 19 31 15 38 11C33 16 29 20 24 24Z" fill="#a8a198"/>
-      <path d="M20 20.6C24 18 30 17.6 35 19.4C36.4 21.4 36 24 33.6 25.6C28.6 27.4 23 26 20.4 23.6Z" fill="#a8a198"/>
-      <path d="M35 19.6L41 21.2L35.4 22.8Z" fill="#a8a198"/>
+      <path d="M18 22C14 20 10 15 3 8C9 10 14 12 20 17Z" fill="#7a746c"/>
+      <path d="M22 22C26 19 31 15 38 11C33 16 29 20 24 24Z" fill="#8d867d"/>
+      <path d="M20 20.6C24 18 30 17.6 35 19.4C36.4 21.4 36 24 33.6 25.6C28.6 27.4 23 26 20.4 23.6Z" fill="#8d867d"/>
+      <path d="M35 19.6L41 21.2L35.4 22.8Z" fill="#8d867d"/>
     </g>
   </defs>
 
