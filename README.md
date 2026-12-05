@@ -6,21 +6,42 @@
   <img src="assets/lanterns.svg" alt="" width="100%" />
 </div>
 
+<img align="right" width="190" src="assets/crow.jpg" alt="A crow on a bare branch in the dark" />
+
 ### about
 
 Junior programmer. Pakistan.
 
 I write TypeScript and React, ship on Cloudflare Workers, and spend too long teaching browsers to render things they were never meant to. Three.js handles the haunting.
 
+- TypeScript and React, in daylight and in the dark
+- Three.js, for the things that move on their own
+- Open source, because someone already bled for it
+
 Libraries. Always libraries.
 
-### stack
+<img align="right" width="190" src="assets/lantern.jpg" alt="An iron lantern burning in the fog" />
 
-TypeScript · Python · React · Node · Three.js · Vite · Cloudflare Workers · SQLite
+### present status
+
+- Second semester, Computer Science — COMSATS Islamabad
+- **CS50P** — Introduction to Programming with Python, Harvard
+- **CS50x** — Introduction to Computer Science, Harvard
+- Building **[REELMATES](https://reelmates.freebuff.page)** and losing to the compiler
+
+<img align="right" width="190" src="assets/eye.jpg" alt="An eye opening in the dark" />
 
 ### interests
 
 Machine learning and cybersecurity. One teaches a model to see. The other finds out what it refuses to.
+
+- Models that learn what nobody taught them
+- Vulnerabilities that were there all along
+- Both, at three in the morning
+
+### stack
+
+TypeScript · Python · React · Node · Three.js · Vite · Cloudflare Workers · SQLite
 
 <div align="center">
   <img src="assets/stats.svg" alt="Profile statistics: repositories, followers, commits this year, stars and most used languages" width="100%" />
@@ -29,10 +50,10 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
 
 ### featured
 
-**[REELMATES](https://github.com/errorxfatir/reelmates)** — a private cinema club for friends. Shared calendar, TMDB search, watch history, and a 3D movie diary that opens like a book.
+**[REELMATES](https://reelmates.freebuff.page)** — a private cinema club for friends, running live at [reelmates.freebuff.page](https://reelmates.freebuff.page). Shared calendar, TMDB search, watch history, and a 3D movie diary that opens like a book.
 
 <div align="center">
-  <a href="https://github.com/errorxfatir/reelmates">
+  <a href="https://reelmates.freebuff.page">
     <img src="assets/reelmates.svg" alt="REELMATES — TypeScript, React and Three.js cinema club" width="100%" />
   </a>
   <img src="assets/crows.svg" alt="" width="100%" />
