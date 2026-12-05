@@ -6,7 +6,7 @@
   <img src="assets/lanterns.svg" alt="" width="100%" />
 </div>
 
-<img align="right" width="190" src="assets/crow.jpg" alt="A crow on a bare branch in the dark" />
+<img align="right" width="132" src="assets/figure.png" alt="A figure in a white gown standing with its back turned" />
 
 ### about
 
@@ -20,7 +20,7 @@ I write TypeScript and React, ship on Cloudflare Workers, and spend too long tea
 
 Libraries. Always libraries.
 
-<img align="right" width="190" src="assets/lantern.jpg" alt="An iron lantern burning in the fog" />
+<img align="right" width="152" src="assets/wraith.png" alt="A hooded shape dissolving into smoke" />
 
 ### present status
 
@@ -29,7 +29,7 @@ Libraries. Always libraries.
 - **CS50x** — Introduction to Computer Science, Harvard
 - Building **[REELMATES](https://reelmates.freebuff.page)** and losing to the compiler
 
-<img align="right" width="190" src="assets/eye.jpg" alt="An eye opening in the dark" />
+<img align="right" width="132" src="assets/mask.png" alt="A pale face in a dark hood, watching" />
 
 ### interests
 
@@ -47,6 +47,8 @@ TypeScript · Python · React · Node · Three.js · Vite · Cloudflare Workers 
   <img src="assets/stats.svg" alt="Profile statistics: repositories, followers, commits this year, stars and most used languages" width="100%" />
   <img src="assets/calendar.svg" alt="Contribution calendar with current and longest streak" width="100%" />
 </div>
+
+<img align="right" width="108" src="assets/blood.png" alt="" />
 
 ### featured
 
