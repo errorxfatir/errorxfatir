@@ -20,8 +20,6 @@ I write TypeScript and React, ship on Cloudflare Workers, and spend too long tea
 
 Libraries. Always libraries.
 
-<img align="right" width="168" src="assets/devil.png" alt="A small hooded skeletal figure crouching" />
-
 ### present status
 
 - Second semester, Computer Science — COMSATS Islamabad
@@ -41,7 +39,7 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
 
 ### stack
 
-TypeScript · Python · React · Node · Three.js · Vite · Cloudflare Workers · SQLite
+<img src="assets/stack.svg" alt="Tech stack: TypeScript, Python, React, Node.js, Three.js, Vite, Cloudflare Workers and SQLite, each lit like a small amber lantern" width="100%" />
 
 <div align="center">
   <img src="assets/stats.svg" alt="Profile statistics: repositories, followers, commits this year, stars and most used languages" width="100%" />
