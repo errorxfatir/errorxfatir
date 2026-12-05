@@ -16,7 +16,7 @@ Libraries. Always libraries.
 
 ### stack
 
-`TypeScript` `React` `Node` `Three.js` `Vite` `Cloudflare Workers` `SQLite`
+TypeScript · React · Node · Three.js · Vite · Cloudflare Workers · SQLite
 
 <br />
 
