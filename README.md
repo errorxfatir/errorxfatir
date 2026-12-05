@@ -18,7 +18,7 @@
 
 </td>
 <td valign="top" width="40%" align="center">
-  <img src="assets/avatar-3d.jpg" width="240" alt="3D character portrait of Fatir in a white hoodie" />
+  <img src="assets/avatar.svg" width="240" alt="3D character portrait of Fatir in a white hoodie" />
 </td>
 </tr>
 </table>
