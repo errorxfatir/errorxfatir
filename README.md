@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.gif" alt="A small television spilling static into an empty concrete room" width="560" />
+  <img src="assets/banner.gif" alt="A small television spilling static into an empty concrete room" width="100%" />
 </div>
 
 <div align="center">
