@@ -20,7 +20,7 @@ I write TypeScript and React, ship on Cloudflare Workers, and spend too long tea
 
 Libraries. Always libraries.
 
-<img align="right" width="150" src="assets/wraith.png" alt="A hooded shape dissolving into smoke" />
+<img align="right" width="168" src="assets/devil.png" alt="A small hooded skeletal figure crouching" />
 
 ### present status
 
