@@ -6,7 +6,7 @@
   <img src="assets/lanterns.svg" alt="" width="100%" />
 </div>
 
-<img align="right" width="132" src="assets/figure.png" alt="A figure in a white gown standing with its back turned" />
+<img align="right" width="128" src="assets/figure.png" alt="A figure in a white gown standing with its back turned" />
 
 ### about
 
@@ -20,7 +20,7 @@ I write TypeScript and React, ship on Cloudflare Workers, and spend too long tea
 
 Libraries. Always libraries.
 
-<img align="right" width="152" src="assets/wraith.png" alt="A hooded shape dissolving into smoke" />
+<img align="right" width="150" src="assets/wraith.png" alt="A hooded shape dissolving into smoke" />
 
 ### present status
 
@@ -29,7 +29,7 @@ Libraries. Always libraries.
 - **CS50x** — Introduction to Computer Science, Harvard
 - Building **[REELMATES](https://reelmates.freebuff.page)** and losing to the compiler
 
-<img align="right" width="132" src="assets/mask.png" alt="A pale face in a dark hood, watching" />
+<img align="right" width="150" src="assets/mask.png" alt="A pale face in a dark hood, watching" />
 
 ### interests
 
