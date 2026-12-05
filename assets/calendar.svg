@@ -9,7 +9,7 @@
   <rect width="1000" height="232" rx="18" fill="url(#bg)"/>
   <rect x="0.5" y="0.5" width="999" height="231" rx="18" fill="none" stroke="#30363d"/>
   <text x="36" y="42" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Contribution calendar</text>
-  <text x="964" y="42" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#7d8590">14 contributions in the last year</text>
+  <text x="964" y="42" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#7d8590">16 contributions in the last year</text>
   <line x1="36" y1="56" x2="964" y2="56" stroke="#30363d"/>
 <text x="58" y="80" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#7d8590">Nov</text>
 <text x="73" y="80" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#7d8590">Dec</text>
@@ -397,6 +397,6 @@
 <rect x="838" y="137" width="12" height="12" rx="2.5" fill="#006d32"><title>2026-12-02: 1 contribution</title></rect>
 <rect x="838" y="152" width="12" height="12" rx="2.5" fill="#161b22"><title>2026-12-03: 0 contributions</title></rect>
 <rect x="838" y="167" width="12" height="12" rx="2.5" fill="#161b22"><title>2026-12-04: 0 contributions</title></rect>
-<rect x="838" y="182" width="12" height="12" rx="2.5" fill="#39d353"><title>2026-12-05: 4 contributions</title></rect>
+<rect x="838" y="182" width="12" height="12" rx="2.5" fill="#39d353"><title>2026-12-05: 6 contributions</title></rect>
   <text x="36" y="212" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#7d8590">Current streak <tspan fill="#e6edf3" font-weight="600">1 day</tspan> · Longest streak <tspan fill="#e6edf3" font-weight="600">3 days</tspan></text>
 </svg>
