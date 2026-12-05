@@ -7,35 +7,19 @@ const token = process.env.GITHUB_TOKEN;
 if (!token) throw new Error("GITHUB_TOKEN is required");
 
 const C = {
-  bg: "#0d1117",
-  card: "#101720",
-  border: "#30363d",
-  text: "#e6edf3",
-  muted: "#8b949e",
-  faint: "#7d8590",
-  green: "#39d353",
-  blue: "#58a6ff",
-  gold: "#e3b341",
+  bg: "#040405",
+  card: "#0b0b0d",
+  border: "#232326",
+  text: "#e8e3dc",
+  muted: "#9a948d",
+  faint: "#6d6862",
+  green: "#8f1d1d",
+  blue: "#c9c3bb",
+  gold: "#8f1d1d",
 };
 
-const langColors = {
-  TypeScript: "#3178c6",
-  JavaScript: "#f1e05a",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-  SCSS: "#c6538c",
-  Python: "#3572a5",
-  Shell: "#89e051",
-  Go: "#00add8",
-  Rust: "#dea584",
-  Java: "#b07219",
-  Vue: "#41b883",
-  Svelte: "#ff3e00",
-  "C++": "#f34b7d",
-  C: "#555555",
-  SQL: "#e38c00",
-  Dockerfile: "#384d54",
-};
+// Everything stays bone, ash and dried blood so the cards match the banner.
+const palette = ["#c9c3bb", "#9a948d", "#6d6862", "#4a4744", "#8f1d1d", "#5d5a56", "#3a3836", "#7d1a1a"];
 
 const esc = (value) =>
   String(value)
@@ -162,12 +146,12 @@ function calendarCard({ contributions }) {
   const total = weeks.reduce((sum, week) => sum + week.days.reduce((s, d) => s + d.count, 0), 0);
   const max = Math.max(1, ...weeks.flatMap((week) => week.days.map((day) => day.count)));
   const level = (count) => {
-    if (count === 0) return "#161b22";
+    if (count === 0) return "#101012";
     const ratio = count / max;
-    if (ratio > 0.66) return "#39d353";
-    if (ratio > 0.33) return "#26a641";
-    if (ratio > 0.12) return "#006d32";
-    return "#0e4429";
+    if (ratio > 0.66) return "#8f1d1d";
+    if (ratio > 0.33) return "#75161c";
+    if (ratio > 0.12) return "#4d0f13";
+    return "#2a0a0c";
   };
 
   const startX = 58;
@@ -242,7 +226,7 @@ function repoCard(repo) {
     .join("\n");
 
   const updated = new Date(repo.pushed_at).toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" });
-  const languageColor = langColors[repo.language] || C.green;
+  const languageColor = C.green;
 
   const inner = `  <rect x="0.5" y="0.5" width="999" height="183" rx="18" fill="none" stroke="${C.border}"/>
   <circle cx="942" cy="62" r="26" fill="none" stroke="${C.gold}" stroke-width="1.5" opacity="0.8"/>
@@ -305,8 +289,9 @@ async function main() {
   );
 
   const languages = [...languageBytes.entries()]
-    .map(([name, bytes]) => ({ name, bytes, color: langColors[name] || C.faint }))
-    .sort((a, b) => b.bytes - a.bytes);
+    .map(([name, bytes]) => ({ name, bytes }))
+    .sort((a, b) => b.bytes - a.bytes)
+    .map((language, index) => ({ ...language, color: palette[index % palette.length] }));
 
   const collection = contributionsData.user.contributionsCollection;
   const weeks = collection.contributionCalendar.weeks.map((week) => ({
