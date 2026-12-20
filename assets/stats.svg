@@ -25,28 +25,28 @@
   </g>
   <line x1="36" y1="128" x2="964" y2="128" stroke="#232326"/>
   <text x="36" y="154" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#6d6862">Most used languages</text>
-<rect x="36" y="170" width="758" height="12" rx="6" fill="#c9c3bb"/>
-<rect x="794" y="170" width="112" height="12" rx="6" fill="#9a948d"/>
-<rect x="906" y="170" width="54" height="12" rx="6" fill="#6d6862"/>
+<rect x="36" y="170" width="753" height="12" rx="6" fill="#c9c3bb"/>
+<rect x="789" y="170" width="109" height="12" rx="6" fill="#9a948d"/>
+<rect x="898" y="170" width="62" height="12" rx="6" fill="#6d6862"/>
 <rect x="960" y="170" width="6" height="12" rx="6" fill="#4a4744"/>
 <g>
     <circle cx="36" cy="204" r="5" fill="#c9c3bb"/>
     <text x="50" y="208" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#e8e3dc">TypeScript</text>
-    <text x="186" y="208" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#6d6862">81.7%</text>
+    <text x="186" y="208" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#6d6862">81.1%</text>
   </g>
 <g>
     <circle cx="352" cy="204" r="5" fill="#9a948d"/>
     <text x="366" y="208" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#e8e3dc">CSS</text>
-    <text x="502" y="208" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#6d6862">12.0%</text>
+    <text x="502" y="208" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#6d6862">11.7%</text>
   </g>
 <g>
     <circle cx="668" cy="204" r="5" fill="#6d6862"/>
     <text x="682" y="208" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#e8e3dc">JavaScript</text>
-    <text x="818" y="208" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#6d6862">5.8%</text>
+    <text x="818" y="208" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#6d6862">6.7%</text>
   </g>
 <g>
     <circle cx="36" cy="228" r="5" fill="#4a4744"/>
     <text x="50" y="232" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#e8e3dc">HTML</text>
-    <text x="186" y="232" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#6d6862">0.5%</text>
+    <text x="186" y="232" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#6d6862">0.4%</text>
   </g>
 </svg>
