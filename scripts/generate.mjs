@@ -6,36 +6,18 @@ const login = process.env.GH_LOGIN || "errorxfatir";
 const token = process.env.GITHUB_TOKEN;
 if (!token) throw new Error("GITHUB_TOKEN is required");
 
-const C = {
-  bg: "#040405",
-  card: "#0b0b0d",
-  border: "#232326",
-  text: "#e8e3dc",
-  muted: "#9a948d",
-  faint: "#6d6862",
-  green: "#8f1d1d",
-  blue: "#c9c3bb",
-  gold: "#8f1d1d",
-};
-
-// Everything stays bone, ash and dried blood so the cards match the banner.
-const palette = ["#c9c3bb", "#9a948d", "#6d6862", "#4a4744", "#8f1d1d", "#5d5a56", "#3a3836", "#7d1a1a"];
+// An old CRT that something else is also logged into: black glass, dried blood, amber phosphor.
+const C = { bg: "#050303", panel: "#0b0606", line: "#3d1416", blood: "#b3141b", hot: "#ff3b30", amber: "#e8a13a", bone: "#e8dfcc", dim: "#ad9d90" };
+const PIE = [C.hot, C.amber, C.bone, "#8f1d1d", "#8a6a3a", "#5d5550"];
+const FONT = "'Courier New', Courier, monospace";
 
 const esc = (value) =>
-  String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const headers = { Authorization: `Bearer ${token}`, "User-Agent": "reelmates-profile-cards" };
 
 const api = async (path) => {
-  const res = await fetch(`https://api.github.com${path}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-      "User-Agent": "reelmates-profile-cards",
-    },
-  });
+  const res = await fetch(`https://api.github.com${path}`, { headers: { ...headers, Accept: "application/vnd.github+json" } });
   if (!res.ok) throw new Error(`GET ${path} -> ${res.status} ${await res.text()}`);
   return res.json();
 };
@@ -43,11 +25,7 @@ const api = async (path) => {
 const gql = async (query, variables) => {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      "User-Agent": "reelmates-profile-cards",
-    },
+    headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify({ query, variables }),
   });
   const body = await res.json();
@@ -56,176 +34,206 @@ const gql = async (query, variables) => {
 };
 
 const fmt = (n) => new Intl.NumberFormat("en", { notation: n >= 10000 ? "compact" : "standard" }).format(n);
+const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
-function card(width, height, inner) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${C.bg}"/>
-      <stop offset="1" stop-color="${C.card}"/>
-    </linearGradient>
-  </defs>
-  <rect width="${width}" height="${height}" rx="18" fill="url(#bg)"/>
-  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="18" fill="none" stroke="${C.border}"/>
+const text = (x, y, value, { size = 13, fill = C.dim, anchor = "start", bold = false, cls = "" } = {}) =>
+  `<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${bold ? ' font-weight="700"' : ""}${cls ? ` class="${cls}"` : ""}>${esc(value)}</text>`;
+
+const panel = (x, y, w, h, title) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.panel}" stroke="${C.line}"/>
+<rect x="${x}" y="${y}" width="${w}" height="24" fill="${C.line}"/>
+${text(x + 10, y + 16, title, { fill: C.bone })}
+${text(x + w - 10, y + 16, "[x]", { fill: C.hot, anchor: "end" })}`;
+
+// Everything is visible without animation; motion only adds to it.
+const STYLE = `.cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.crt{animation:flick 6s steps(1) infinite}@keyframes flick{92%{opacity:.55}93%{opacity:1}96%{opacity:.7}97%{opacity:1}}
+.g{opacity:0;animation:glitch 5s steps(1) infinite}@keyframes glitch{90%{opacity:.8;transform:translate(-5px,1px)}93%{opacity:.8;transform:translate(6px,-1px)}96%{opacity:0}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:up 1.2s ease-out}@keyframes up{from{transform:scaleY(0)}}
+.row{transform-box:fill-box;transform-origin:left;animation:right 1.2s ease-out}@keyframes right{from{transform:scaleX(0)}}
+.trace{stroke-dasharray:90 910;animation:run 4s linear infinite}@keyframes run{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.scan{animation:scan 7s linear infinite}@keyframes scan{from{transform:translateY(-60px)}to{transform:translateY(640px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}`;
+
+function card(height, command, inner) {
+  const title = `root@${login}:~$ ${command}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${height}" viewBox="0 0 1000 ${height}" role="img">
+<style>${STYLE}</style>
+<defs>
+<pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.5" fill="#000" opacity=".3"/></pattern>
+<radialGradient id="glass" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<clipPath id="screen"><rect width="1000" height="${height}" rx="14"/></clipPath>
+</defs>
+<g clip-path="url(#screen)">
+<rect width="1000" height="${height}" fill="${C.bg}"/>
+<g class="crt">
+${text(24, 34, title, { size: 17, fill: C.hot, cls: "g" })}
+${text(24, 34, title, { size: 17, fill: C.amber, bold: true })}
+<rect class="cur" x="${32 + title.length * 10.2}" y="20" width="10" height="17" fill="${C.amber}"/>
 ${inner}
+</g>
+<rect class="scan" width="1000" height="50" fill="${C.hot}" opacity=".05"/>
+<rect width="1000" height="${height}" fill="url(#lines)"/>
+<rect width="1000" height="${height}" fill="url(#glass)"/>
+</g>
+<rect x="1" y="1" width="998" height="${height - 2}" rx="14" fill="none" stroke="${C.blood}" stroke-width="2"/>
 </svg>
 `;
 }
 
-function statsCard({ user, repos, stars, commitsYear, languages }) {
-  const total = languages.reduce((sum, l) => sum + l.bytes, 0) || 1;
-  const top = languages.slice(0, 5);
-
-  let x = 36;
-  const bar = [];
-  for (const language of top) {
-    const width = Math.max(6, Math.round((language.bytes / total) * 928));
-    bar.push(`<rect x="${x}" y="170" width="${width}" height="12" rx="6" fill="${language.color}"/>`);
-    x += width;
-  }
-
-  const legend = top
-    .map((language, index) => {
-      const lx = 36 + (index % 3) * 316;
-      const ly = 208 + Math.floor(index / 3) * 24;
-      const pct = ((language.bytes / total) * 100).toFixed(1);
-      return `<g>
-    <circle cx="${lx}" cy="${ly - 4}" r="5" fill="${language.color}"/>
-    <text x="${lx + 14}" y="${ly}" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.text}">${esc(language.name)}</text>
-    <text x="${lx + 150}" y="${ly}" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">${pct}%</text>
-  </g>`;
+function statsCard({ user, repos, stars, commitsYear, languages, days, recent }) {
+  const counters = [
+    ["PUBLIC REPOS", repos],
+    ["FOLLOWERS", user.followers],
+    ["COMMITS THIS YEAR", commitsYear],
+    ["STARS", stars],
+  ]
+    .map(([label, value], i) => {
+      const x = 24 + i * 242;
+      return `<rect x="${x}" y="54" width="226" height="78" fill="${C.panel}" stroke="${C.line}"/>
+${text(x + 14, 96, fmt(value), { size: 34, fill: C.bone, bold: true })}
+${text(x + 14, 119, label, { size: 12, fill: C.amber })}`;
     })
     .join("\n");
 
-  const stats = [
-    { label: "Public repositories", value: fmt(repos) },
-    { label: "Followers", value: fmt(user.followers) },
-    { label: "Commits this year", value: fmt(commitsYear) },
-    { label: "Stars earned", value: fmt(stars) },
-  ]
-    .map(
-      (stat, index) => `<g>
-    <text x="${36 + index * 232}" y="74" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="700" fill="${C.text}">${stat.value}</text>
-    <text x="${36 + index * 232}" y="98" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">${stat.label}</text>
-  </g>`,
-    )
+  // Pie chart: top five languages, everything else folded into one slice.
+  const total = languages.reduce((s, l) => s + l.bytes, 0) || 1;
+  const slices = languages.slice(0, 5);
+  const rest = languages.slice(5).reduce((s, l) => s + l.bytes, 0);
+  if (rest) slices.push({ name: "Other", bytes: rest });
+  const ARC = (2 * Math.PI * 42) / 100; // length of one percent of the circle
+  let offset = 0;
+  const pie = slices
+    .map((l, i) => {
+      const share = (l.bytes / total) * 100;
+      const slice = `<circle cx="130" cy="272" r="42" fill="none" stroke="${PIE[i]}" stroke-width="84" stroke-dasharray="${share * ARC} ${(100 - share) * ARC}" stroke-dashoffset="${-offset * ARC}" transform="rotate(-90 130 272)"/>`;
+      offset += share;
+      return `${slice}
+<rect x="240" y="${205 + i * 26}" width="11" height="11" fill="${PIE[i]}"/>
+${text(260, 215 + i * 26, clip(l.name, 16), { fill: C.bone })}
+${text(466, 215 + i * 26, `${share.toFixed(1)}%`, { anchor: "end" })}`;
+    })
     .join("\n");
 
-  const inner = `${stats}
-  <line x1="36" y1="128" x2="964" y2="128" stroke="${C.border}"/>
-  <text x="36" y="154" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">Most used languages</text>
-${bar.join("\n")}
-${legend}`;
+  // Line graph: contributions per month.
+  const byMonth = new Map();
+  for (const d of days) byMonth.set(d.date.slice(0, 7), (byMonth.get(d.date.slice(0, 7)) || 0) + d.count);
+  const months = [...byMonth.entries()].slice(-12);
+  const top = Math.max(1, ...months.map(([, n]) => n));
+  const step = 420 / Math.max(1, months.length - 1);
+  const points = months.map(([, n], i) => [530 + i * step, 330 - (n / top) * 120]);
+  const path = points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+  const graph = `${[210, 250, 290, 330].map((y) => `<line x1="530" x2="950" y1="${y}" y2="${y}" stroke="${C.line}" stroke-dasharray="3 5"/>`).join("")}
+<path d="${path}L950 330L530 330Z" fill="${C.blood}" opacity=".25"/>
+<path d="${path}" fill="none" stroke="${C.blood}" stroke-width="2.5"/>
+<path class="trace" d="${path}" pathLength="1000" fill="none" stroke="${C.amber}" stroke-width="3"/>
+${points.map(([x, y]) => `<rect x="${x - 3}" y="${y - 3}" width="6" height="6" fill="${C.hot}"/>`).join("")}
+${months.map(([m], i) => text(530 + i * step, 350, new Date(`${m}-01T00:00:00Z`).toLocaleDateString("en", { month: "short", timeZone: "UTC" }), { size: 11, anchor: "middle" })).join("")}
+${text(950, 200, `peak ${fmt(top)}`, { size: 11, fill: C.amber, anchor: "end" })}`;
 
-  return card(1000, 244, inner);
+  // Bar chart: which weekday gets the most work.
+  const week = [0, 0, 0, 0, 0, 0, 0];
+  for (const d of days) week[d.weekday] += d.count;
+  const most = Math.max(1, ...week);
+  const bars = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+    .map((label, i) => {
+      const h = Math.max(2, (week[i] / most) * 120);
+      const x = 54 + i * 62;
+      return `<rect class="bar" x="${x}" y="${550 - h}" width="38" height="${h}" fill="${week[i] === most ? C.hot : C.blood}"/>
+${text(x + 19, 544 - h, fmt(week[i]), { size: 11, fill: C.bone, anchor: "middle" })}
+${text(x + 19, 570, label, { size: 11, anchor: "middle" })}`;
+    })
+    .join("\n");
+
+  // Every repo pushed recently shows up here, so new ones appear on their own.
+  const biggest = Math.max(1, ...recent.map((r) => r.size));
+  const list = recent
+    .map((r, i) => {
+      const y = 435 + i * 27;
+      return `${text(522, y, `> ${clip(r.name, 22)}`, { fill: C.bone })}
+<rect x="730" y="${y - 10}" width="140" height="11" fill="${C.line}"/>
+<rect class="row" x="730" y="${y - 10}" width="${Math.max(4, (r.size / biggest) * 140)}" height="11" fill="${C.amber}"/>
+${text(962, y, clip(r.language || "-", 10), { size: 12, anchor: "end" })}`;
+    })
+    .join("\n");
+
+  return card(
+    600,
+    "./scan --user me",
+    `${counters}
+${panel(24, 148, 468, 222, "languages.pie")}
+${pie}
+${panel(508, 148, 468, 222, "contributions.graph")}
+${graph}
+${panel(24, 386, 468, 198, "weekday.bars")}
+${bars}
+${panel(508, 386, 468, 198, "recent_repos (bar = size)")}
+${list}`,
+  );
 }
 
 function calendarCard({ contributions }) {
   const weeks = contributions.weeks.slice(-53);
-  const total = weeks.reduce((sum, week) => sum + week.days.reduce((s, d) => s + d.count, 0), 0);
-  const max = Math.max(1, ...weeks.flatMap((week) => week.days.map((day) => day.count)));
-  const level = (count) => {
-    if (count === 0) return "#101012";
-    const ratio = count / max;
-    if (ratio > 0.66) return "#8f1d1d";
-    if (ratio > 0.33) return "#75161c";
-    if (ratio > 0.12) return "#4d0f13";
-    return "#2a0a0c";
+  const counts = weeks.flatMap((w) => w.days.map((d) => d.count));
+  const total = counts.reduce((s, n) => s + n, 0);
+  const max = Math.max(1, ...counts);
+  const level = (n) => {
+    if (n === 0) return "#170d0d";
+    const r = n / max;
+    return r > 0.66 ? C.amber : r > 0.33 ? C.hot : r > 0.12 ? C.blood : "#5e0c11";
   };
 
-  const startX = 58;
-  const startY = 92;
-  const step = 15;
-
   const cells = [];
-  const monthLabels = [];
+  const labels = [];
   let lastMonth = -1;
+  let lastX = -100;
   weeks.forEach((week, wi) => {
-    week.days.forEach((day) => {
-      cells.push(
-        `<rect x="${startX + wi * step}" y="${startY + day.weekday * step}" width="12" height="12" rx="2.5" fill="${level(day.count)}"><title>${day.date}: ${day.count} contribution${day.count === 1 ? "" : "s"}</title></rect>`,
-      );
-    });
+    const x = 70 + wi * 17;
+    for (const d of week.days) {
+      cells.push(`<rect x="${x}" y="${92 + d.weekday * 17}" width="13" height="13" fill="${level(d.count)}"/>`);
+    }
     const date = new Date(`${week.days[0].date}T00:00:00Z`);
     if (date.getUTCMonth() !== lastMonth) {
       lastMonth = date.getUTCMonth();
-      monthLabels.push(
-        `<text x="${startX + wi * step}" y="80" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="${C.faint}">${date.toLocaleDateString("en", { month: "short", timeZone: "UTC" })}</text>`,
-      );
+      if (x - lastX > 34) {
+        labels.push(text(x, 80, date.toLocaleDateString("en", { month: "short", timeZone: "UTC" }), { size: 11 }));
+        lastX = x;
+      }
     }
   });
 
-  const weekdayLabels = [
-    [1, "Mon"],
-    [3, "Wed"],
-    [5, "Fri"],
-  ]
-    .map(
-      ([day, label]) =>
-        `<text x="20" y="${startY + day * step + 10}" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="${C.faint}">${label}</text>`,
-    )
-    .join("\n");
-
-  const current = contributions.currentStreak;
-  const longest = contributions.longestStreak;
-
-  const inner = `  <text x="36" y="42" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="${C.text}">Contribution calendar</text>
-  <text x="964" y="42" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">${fmt(total)} contributions in the last year</text>
-  <line x1="36" y1="56" x2="964" y2="56" stroke="${C.border}"/>
-${monthLabels.join("\n")}
-${weekdayLabels}
-${cells.join("\n")}
-  <text x="36" y="212" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">Current streak <tspan fill="${C.text}" font-weight="600">${current} ${current === 1 ? "day" : "days"}</tspan> · Longest streak <tspan fill="${C.text}" font-weight="600">${longest} ${longest === 1 ? "day" : "days"}</tspan></text>`;
-
-  return card(1000, 232, inner);
+  const day = (n) => `${n} ${n === 1 ? "day" : "days"}`;
+  return card(
+    252,
+    "tail -f activity.log",
+    `${labels.join("")}
+${[[1, "Mon"], [3, "Wed"], [5, "Fri"]].map(([d, l]) => text(28, 103 + d * 17, l, { size: 11 })).join("")}
+${cells.join("")}
+${text(24, 232, `> current streak: ${day(contributions.currentStreak)}   longest: ${day(contributions.longestStreak)}`, { fill: C.bone })}
+${text(976, 232, `${fmt(total)} contributions in the last year`, { fill: C.amber, anchor: "end" })}`,
+  );
 }
 
 function repoCard(repo) {
-  const wrap = (text, width) => {
-    const words = (text || "").split(/\s+/);
-    const lines = [];
-    let line = "";
-    for (const word of words) {
-      if ((line + " " + word).trim().length > width) {
-        lines.push(line.trim());
-        line = word;
-      } else {
-        line += ` ${word}`;
-      }
-    }
-    if (line.trim()) lines.push(line.trim());
-    return lines.slice(0, 2);
-  };
-
-  const body = wrap(repo.description || "", 86)
-    .map(
-      (line, index) =>
-        `<text x="36" y="${112 + index * 22}" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="${C.muted}">${esc(line)}</text>`,
-    )
-    .join("\n");
-
+  const lines = [""];
+  for (const word of (repo.description || "No description yet.").split(/\s+/)) {
+    const last = lines[lines.length - 1];
+    if (last && `${last} ${word}`.length > 100) lines.push(word);
+    else lines[lines.length - 1] = last ? `${last} ${word}` : word;
+  }
   const updated = new Date(repo.pushed_at).toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" });
-  const languageColor = C.green;
 
-  const inner = `  <rect x="0.5" y="0.5" width="999" height="183" rx="18" fill="none" stroke="${C.border}"/>
-  <circle cx="942" cy="62" r="26" fill="none" stroke="${C.gold}" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="942" cy="52" r="4" fill="${C.gold}"/>
-  <circle cx="952" cy="58" r="4" fill="${C.gold}"/>
-  <circle cx="952" cy="68" r="4" fill="${C.gold}"/>
-  <circle cx="942" cy="74" r="4" fill="${C.gold}"/>
-  <circle cx="932" cy="68" r="4" fill="${C.gold}"/>
-  <circle cx="932" cy="58" r="4" fill="${C.gold}"/>
-  <text x="36" y="72" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700" fill="${C.blue}">${esc(repo.name)}</text>
-${body}
-  <g transform="translate(36, 162)">
-    <circle cx="5" cy="-4" r="5" fill="${languageColor}"/>
-    <text x="16" y="0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">${esc(repo.language || "Code")}</text>
-    <text x="130" y="0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.gold}">&#9733; ${repo.stargazers_count}</text>
-    <text x="210" y="0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">&#9906; ${repo.forks_count}</text>
-    <text x="300" y="0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="${C.faint}">Updated ${updated}</text>
-  </g>`;
-
-  return card(1000, 184, inner);
+  return card(
+    200,
+    `cat ${clip(repo.name, 30)}/README`,
+    `${text(24, 80, repo.name.toUpperCase(), { size: 30, fill: C.bone, bold: true })}
+${lines.slice(0, 2).map((l, i) => text(24, 112 + i * 20, l)).join("")}
+<line x1="24" x2="976" y1="150" y2="150" stroke="${C.line}" stroke-dasharray="4 4"/>
+${text(24, 178, `lang: ${repo.language || "Code"}`, { fill: C.amber })}
+${text(260, 178, `stars: ${repo.stargazers_count}`, { fill: C.bone })}
+${text(420, 178, `forks: ${repo.forks_count}`, { fill: C.bone })}
+${text(976, 178, `updated: ${updated}`, { anchor: "end" })}`,
+  );
 }
 
 async function main() {
@@ -268,54 +276,37 @@ async function main() {
 
   const languages = [...languageBytes.entries()]
     .map(([name, bytes]) => ({ name, bytes }))
-    .sort((a, b) => b.bytes - a.bytes)
-    .map((language, index) => ({ ...language, color: palette[index % palette.length] }));
+    .sort((a, b) => b.bytes - a.bytes);
 
   const collection = contributionsData.user.contributionsCollection;
   const weeks = collection.contributionCalendar.weeks.map((week) => ({
-    days: week.contributionDays.map((day) => ({
-      date: day.date,
-      count: day.contributionCount,
-      weekday: day.weekday,
-    })),
+    days: week.contributionDays.map((day) => ({ date: day.date, count: day.contributionCount, weekday: day.weekday })),
   }));
+  const days = weeks.flatMap((week) => week.days);
 
-  const streak = (weeksIn) => {
-    const days = weeksIn.flatMap((week) => week.days);
-    let longest = 0;
-    let run = 0;
-    for (const day of days) {
-      run = day.count > 0 ? run + 1 : 0;
-      longest = Math.max(longest, run);
-    }
-    let current = 0;
-    for (let i = days.length - 1; i >= 0; i -= 1) {
-      if (days[i].count > 0) current += 1;
-      else if (i === days.length - 1) continue;
-      else break;
-    }
-    return { longest, current };
-  };
+  let longest = 0;
+  let run = 0;
+  for (const day of days) {
+    run = day.count > 0 ? run + 1 : 0;
+    longest = Math.max(longest, run);
+  }
+  let current = 0;
+  for (let i = days.length - 1; i >= 0; i -= 1) {
+    if (days[i].count > 0) current += 1;
+    else if (i !== days.length - 1) break;
+  }
 
-  const { current, longest } = streak(weeks);
+  // The profile repository itself is left out of the recent list.
+  const recent = publicRepos.filter((repo) => repo.name.toLowerCase() !== login.toLowerCase()).slice(0, 6);
 
   mkdirSync("assets", { recursive: true });
   writeFileSync(
     "assets/stats.svg",
-    statsCard({
-      user,
-      repos: user.public_repos,
-      stars,
-      commitsYear: collection.totalCommitContributions,
-      languages,
-    }),
+    statsCard({ user, repos: user.public_repos, stars, commitsYear: collection.totalCommitContributions, languages, days, recent }),
   );
-  writeFileSync(
-    "assets/calendar.svg",
-    calendarCard({ contributions: { weeks, currentStreak: current, longestStreak: longest } }),
-  );
+  writeFileSync("assets/calendar.svg", calendarCard({ contributions: { weeks, currentStreak: current, longestStreak: longest } }));
 
-  const featured = publicRepos.find((repo) => repo.name === "reelmates") || publicRepos[0];
+  const featured = publicRepos.find((repo) => repo.name.toLowerCase() === "reelmates") || publicRepos[0];
   if (featured) writeFileSync("assets/reelmates.svg", repoCard(featured));
 
   console.log(`stats.svg + calendar.svg written (${languages.length} languages, ${weeks.length} weeks)`);
