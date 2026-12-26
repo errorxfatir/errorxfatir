@@ -6,6 +6,10 @@
   <img src="assets/lanterns.svg" alt="" width="100%" />
 </div>
 
+<div align="center">
+  <img src="assets/pulse.svg" alt="" width="100%" />
+</div>
+
 <img align="right" width="128" src="assets/figure.png" alt="A figure in a white gown standing with its back turned" />
 
 ### about
@@ -14,10 +18,14 @@
 **Location:** Pakistan\
 **Studying:** Computer Science, second semester, COMSATS Islamabad
 
-I'm a junior programmer. I write TypeScript, React and Python, ship on Cloudflare Workers, and use Three.js for 3D on the web. I'm currently learning cybersecurity.
+I write Java, C and Python, and I build for the web. For now I do the web part with AI’s help, and I’ve shipped projects that way. Three.js handles the haunting.
+
+- Java and C, close to the bones
+- Python, for CS50 and everything after
+- Web dev with TypeScript and React, AI holding the lantern
 
 <div align="center">
-  <img src="assets/claw-divider.svg" alt="" width="100%" />
+  <img src="assets/pulse.svg" alt="" width="100%" />
 </div>
 
 ### courses and events
@@ -32,17 +40,22 @@ I'm a junior programmer. I write TypeScript, React and Python, ship on Cloudflar
 - **CITE 26** hackathon, web development. Participated.
 
 <div align="center">
-  <img src="assets/claw-divider.svg" alt="" width="100%" />
+  <img src="assets/pulse.svg" alt="" width="100%" />
 </div>
 
 <img align="right" width="150" src="assets/mask.png" alt="A pale face in a dark hood, watching" />
 
 ### interests
 
-Machine learning and cybersecurity.
+Machine learning and cybersecurity. One teaches a model to see. The other finds out what it refuses to.
 
-- How models learn patterns from data
-- How vulnerabilities are found and fixed
+- Models that learn what nobody taught them
+- Vulnerabilities that were there all along
+- Both, at three in the morning
+
+<div align="center">
+  <img src="assets/pulse.svg" alt="" width="100%" />
+</div>
 
 ### stack
 
@@ -51,7 +64,7 @@ Machine learning and cybersecurity.
 </div>
 
 <div align="center">
-  <img src="assets/claw-divider.svg" alt="" width="100%" />
+  <img src="assets/pulse.svg" alt="" width="100%" />
 </div>
 
 ### github activity
@@ -65,7 +78,7 @@ Machine learning and cybersecurity.
 </div>
 
 <div align="center">
-  <img src="assets/claw-divider.svg" alt="" width="100%" />
+  <img src="assets/pulse.svg" alt="" width="100%" />
 </div>
 
 <img align="right" width="108" src="assets/blood.png" alt="" />
@@ -86,6 +99,10 @@ Machine learning and cybersecurity.
 - **[repo name](repo link)**: what it does, in one line.
 - **[repo name](repo link)**: what it does, in one line.
 -->
+
+<div align="center">
+  <img src="assets/pulse.svg" alt="" width="100%" />
+</div>
 
 <div align="center">
   <img src="assets/crows.svg" alt="" width="100%" />
