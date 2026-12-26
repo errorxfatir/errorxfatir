@@ -214,26 +214,25 @@ ${text(976, 232, `${fmt(total)} contributions in the last year`, { fill: C.amber
   );
 }
 
+// Half-width card, drawn on a 500px canvas so the text stays readable two to a row.
 function repoCard(repo) {
   const lines = [""];
   for (const word of (repo.description || "No description yet.").split(/\s+/)) {
     const last = lines[lines.length - 1];
-    if (last && `${last} ${word}`.length > 100) lines.push(word);
+    if (last && `${last} ${word}`.length > 46) lines.push(word);
     else lines[lines.length - 1] = last ? `${last} ${word}` : word;
   }
   const updated = new Date(repo.pushed_at).toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" });
+  const inner = `${text(24, 84, clip(repo.name.toUpperCase(), 28), { size: 25, fill: C.bone, bold: true })}
+${lines.slice(0, 3).map((l, i) => text(24, 120 + i * 24, l, { size: 16, fill: C.bone })).join("")}
+<line x1="24" x2="476" y1="192" y2="192" stroke="${C.line}" stroke-dasharray="4 4"/>
+${text(24, 222, repo.language || "Code", { size: 16, fill: C.amber })}
+${text(476, 222, updated, { size: 15, anchor: "end" })}`;
 
-  return card(
-    200,
-    `cat ${clip(repo.name, 30)}/README`,
-    `${text(24, 80, repo.name.toUpperCase(), { size: 30, fill: C.bone, bold: true })}
-${lines.slice(0, 2).map((l, i) => text(24, 112 + i * 20, l)).join("")}
-<line x1="24" x2="976" y1="150" y2="150" stroke="${C.line}" stroke-dasharray="4 4"/>
-${text(24, 178, `lang: ${repo.language || "Code"}`, { fill: C.amber })}
-${text(260, 178, `stars: ${repo.stargazers_count}`, { fill: C.bone })}
-${text(420, 178, `forks: ${repo.forks_count}`, { fill: C.bone })}
-${text(976, 178, `updated: ${updated}`, { anchor: "end" })}`,
-  );
+  const svg = card(244, "cat README", inner);
+  return svg.replace('width="1000" height="244" viewBox="0 0 1000 244"', 'width="500" height="244" viewBox="0 0 500 244"')
+    .replace(/width="1000"/g, 'width="500"')
+    .replace('width="998"', 'width="498"');
 }
 
 async function main() {
