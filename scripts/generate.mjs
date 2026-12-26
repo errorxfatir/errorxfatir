@@ -306,8 +306,17 @@ async function main() {
   );
   writeFileSync("assets/calendar.svg", calendarCard({ contributions: { weeks, currentStreak: current, longestStreak: longest } }));
 
-  const featured = publicRepos.find((repo) => repo.name.toLowerCase() === "reelmates") || publicRepos[0];
-  if (featured) writeFileSync("assets/reelmates.svg", repoCard(featured));
+  // One card per project. To add another, add its repo name and a one-line description here.
+  const projects = {
+    reelmates: "A private cinema club for friends: shared calendar, TMDB search, watch history and a 3D movie diary.",
+    "orbit-campusflow": "Student portal and admin dashboard, built for the CITE 26 web dev hackathon.",
+    "walle-object-detection-robot": "A WALL-E robot that does object detection.",
+    "one-bullet-left": "A game with enemy waves and bullets that bounce.",
+  };
+  for (const [name, description] of Object.entries(projects)) {
+    const repo = publicRepos.find((r) => r.name.toLowerCase() === name);
+    if (repo) writeFileSync(`assets/${name}.svg`, repoCard({ ...repo, description }));
+  }
 
   console.log(`stats.svg + calendar.svg written (${languages.length} languages, ${weeks.length} weeks)`);
 }
