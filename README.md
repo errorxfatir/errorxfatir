@@ -8,30 +8,28 @@
 
 <img align="right" width="128" src="assets/figure.png" alt="A figure in a white gown standing with its back turned" />
 
-### case file
+### about
 
-**Name:** YOUR NAME\
-**Last seen:** Pakistan, second semester of Computer Science at COMSATS Islamabad\
-**Occupation:** junior programmer
+**Name:** Fatir Imtiazz\
+**Location:** Pakistan\
+**Studying:** Computer Science, second semester, COMSATS Islamabad
 
-I'm YOUR NAME. I write TypeScript, React and Python, ship on Cloudflare Workers, and teach browsers to render things they should have left buried. Three.js handles the haunting. Lately I've been studying how systems break, usually long after the lights go out.
-
-Every new repo is another room in the house. Some of the doors don't close.
+I'm a junior programmer. I write TypeScript, React and Python, ship on Cloudflare Workers, and use Three.js for 3D on the web. I'm currently learning cybersecurity.
 
 <div align="center">
   <img src="assets/claw-divider.svg" alt="" width="100%" />
 </div>
 
-### the graveyard
+### courses and events
 
 <div align="center">
-  <img src="assets/graveyard.svg" alt="Gravestones: CS50x completed, CS50P completed, CITE 26 web dev hackathon with no win, Google cybersecurity course in progress" width="100%" />
+  <img src="assets/graveyard.svg" alt="Gravestones: CS50x completed, CS50P completed, CITE 26 web dev hackathon, Google cybersecurity course in progress" width="100%" />
 </div>
 
 - **CS50x**, Introduction to Computer Science, Harvard. Completed.
 - **CS50P**, Introduction to Programming with Python, Harvard. Completed.
-- **Google Cybersecurity** course. In progress, shovel still in hand.
-- **CITE 26** hackathon, web development. Didn't win. Came back anyway.
+- **Google Cybersecurity** course. In progress.
+- **CITE 26** hackathon, web development. Participated.
 
 <div align="center">
   <img src="assets/claw-divider.svg" alt="" width="100%" />
@@ -39,15 +37,14 @@ Every new repo is another room in the house. Some of the doors don't close.
 
 <img align="right" width="150" src="assets/mask.png" alt="A pale face in a dark hood, watching" />
 
-### obsessions
+### interests
 
-Machine learning and cybersecurity. One teaches a model to see. The other finds out what it refuses to.
+Machine learning and cybersecurity.
 
-- Models that learn what nobody taught them
-- Vulnerabilities that were there all along
-- Both, at three in the morning
+- How models learn patterns from data
+- How vulnerabilities are found and fixed
 
-### instruments
+### stack
 
 <div align="center">
   <img src="assets/stack.svg" alt="Tech stack: TypeScript, Python, React, Node.js, Three.js, Vite, Cloudflare Workers and SQLite" width="100%" />
@@ -57,7 +54,7 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
   <img src="assets/claw-divider.svg" alt="" width="100%" />
 </div>
 
-### vital signs
+### github activity
 
 <div align="center">
   <img src="assets/stats.svg" alt="Profile statistics" width="100%" />
@@ -73,9 +70,9 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
 
 <img align="right" width="108" src="assets/blood.png" alt="" />
 
-### the main specimen
+### featured
 
-**[REELMATES](https://reelmates.freebuff.page)** is a private cinema club for friends, running live. It has a shared calendar, TMDB search, watch history, and a 3D movie diary that opens like a book. Some entries were not written by any of us.
+**[REELMATES](https://reelmates.freebuff.page)** is a private cinema club for friends, running live. It has a shared calendar, TMDB search, watch history, and a 3D movie diary that opens like a book.
 
 <div align="center">
   <a href="https://reelmates.freebuff.page">
@@ -84,7 +81,7 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
 </div>
 
 <!-- MORE REPOS: remove these comment marks and fill in your own.
-### other rooms
+### more projects
 
 - **[repo name](repo link)**: what it does, in one line.
 - **[repo name](repo link)**: what it does, in one line.
@@ -95,5 +92,5 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
 </div>
 
 <div align="center">
-  <img src="assets/footer.svg" alt="The build passes. It is behind you." width="100%" />
+  <img src="assets/footer.svg" alt="The build passes. That does not mean it is safe." width="100%" />
 </div>
