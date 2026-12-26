@@ -31,7 +31,7 @@ I write Java, C and Python, and I build for the web. For now I do the web part w
 ### courses and events
 
 <div align="center">
-  <img src="assets/graveyard.svg" alt="Gravestones: CS50x completed, CS50P completed, CITE 26 web dev hackathon, Google cybersecurity course in progress" width="100%" />
+  <img src="assets/graveyard.svg?v=2" alt="Gravestones: CS50x completed, CS50P completed, CITE 26 web dev hackathon, Google cybersecurity course in progress" width="100%" />
 </div>
 
 - **CS50x**, Introduction to Computer Science, Harvard. Completed.
@@ -70,11 +70,11 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
 ### github activity
 
 <div align="center">
-  <img src="assets/stats.svg" alt="Profile statistics" width="100%" />
+  <img src="assets/stats.svg?v=2" alt="Profile statistics" width="100%" />
 </div>
 
 <div align="center">
-  <img src="assets/calendar.svg" alt="Contribution calendar with current and longest streak" width="100%" />
+  <img src="assets/calendar.svg?v=2" alt="Contribution calendar with current and longest streak" width="100%" />
 </div>
 
 <div align="center">
@@ -89,7 +89,7 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
 
 <div align="center">
   <a href="https://reelmates.freebuff.page">
-    <img src="assets/reelmates.svg" alt="REELMATES, a TypeScript, React and Three.js cinema club" width="100%" />
+    <img src="assets/reelmates.svg?v=2" alt="REELMATES, a TypeScript, React and Three.js cinema club" width="100%" />
   </a>
 </div>
 
@@ -109,5 +109,5 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
 </div>
 
 <div align="center">
-  <img src="assets/footer.svg" alt="The build passes. That does not mean it is safe." width="100%" />
+  <img src="assets/footer.svg?v=2" alt="The build passes. That does not mean it is safe." width="100%" />
 </div>
