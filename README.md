@@ -2,19 +2,11 @@
   <img src="assets/banner.gif" alt="A small television spilling static into an empty concrete room" width="100%" />
 </div>
 
-<div align="center">
-  <img src="assets/lanterns.svg" alt="" width="100%" />
-</div>
-
-<div align="center">
-  <img src="assets/pulse.svg" alt="" width="100%" />
-</div>
-
 <img align="right" width="128" src="assets/figure.png" alt="A figure in a white gown standing with its back turned" />
 
 ### about
 
-**Name:** Fatir Imtiazz\
+**Name:** Fatir Imtiaz\
 **Location:** Pakistan\
 **Studying:** Computer Science, second semester, COMSATS Islamabad
 
@@ -23,6 +15,52 @@ I write Java, C and Python, and I build for the web. For now I do the web part w
 - Java and C, close to the bones
 - Python, for CS50 and everything after
 - Web dev with TypeScript and React, AI holding the lantern
+
+<div align="center">
+  <img src="assets/pulse.svg" alt="" width="100%" />
+</div>
+
+<img align="right" width="108" src="assets/blood.png" alt="" />
+
+### projects
+
+<div align="center">
+  <a href="https://reelmates.freebuff.page">
+    <img src="assets/reelmates.svg?v=3" alt="REELMATES, a private cinema club for friends" width="100%" />
+  </a>
+</div>
+
+<div align="center">
+  <a href="https://github.com/errorxfatir/orbit-campusflow">
+    <img src="assets/orbit-campusflow.svg?v=3" alt="Orbit CampusFlow, student portal and admin dashboard" width="100%" />
+  </a>
+</div>
+
+<div align="center">
+  <a href="https://github.com/errorxfatir/walle-object-detection-robot">
+    <img src="assets/walle-object-detection-robot.svg?v=3" alt="WALL-E object detection robot" width="100%" />
+  </a>
+</div>
+
+<div align="center">
+  <a href="https://github.com/errorxfatir/one-bullet-left">
+    <img src="assets/one-bullet-left.svg?v=3" alt="One Bullet Left, a game with enemy waves and bouncing bullets" width="100%" />
+  </a>
+</div>
+
+<div align="center">
+  <img src="assets/pulse.svg" alt="" width="100%" />
+</div>
+
+### github activity
+
+<div align="center">
+  <img src="assets/stats.svg?v=3" alt="Profile statistics" width="100%" />
+</div>
+
+<div align="center">
+  <img src="assets/calendar.svg?v=3" alt="Contribution calendar with current and longest streak" width="100%" />
+</div>
 
 <div align="center">
   <img src="assets/pulse.svg" alt="" width="100%" />
@@ -67,41 +105,8 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
   <img src="assets/pulse.svg" alt="" width="100%" />
 </div>
 
-### github activity
-
 <div align="center">
-  <img src="assets/stats.svg?v=2" alt="Profile statistics" width="100%" />
-</div>
-
-<div align="center">
-  <img src="assets/calendar.svg?v=2" alt="Contribution calendar with current and longest streak" width="100%" />
-</div>
-
-<div align="center">
-  <img src="assets/pulse.svg" alt="" width="100%" />
-</div>
-
-<img align="right" width="108" src="assets/blood.png" alt="" />
-
-### featured
-
-**[REELMATES](https://reelmates.freebuff.page)** is a private cinema club for friends, running live. It has a shared calendar, TMDB search, watch history, and a 3D movie diary that opens like a book.
-
-<div align="center">
-  <a href="https://reelmates.freebuff.page">
-    <img src="assets/reelmates.svg?v=2" alt="REELMATES, a TypeScript, React and Three.js cinema club" width="100%" />
-  </a>
-</div>
-
-<!-- MORE REPOS: remove these comment marks and fill in your own.
-### more projects
-
-- **[repo name](repo link)**: what it does, in one line.
-- **[repo name](repo link)**: what it does, in one line.
--->
-
-<div align="center">
-  <img src="assets/pulse.svg" alt="" width="100%" />
+  <img src="assets/lanterns.svg" alt="" width="100%" />
 </div>
 
 <div align="center">
