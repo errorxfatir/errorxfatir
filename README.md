@@ -8,28 +8,38 @@
 
 <img align="right" width="128" src="assets/figure.png" alt="A figure in a white gown standing with its back turned" />
 
-### about
+### case file
 
-Junior programmer. Pakistan.
+**Name:** YOUR NAME\
+**Last seen:** Pakistan, second semester of Computer Science at COMSATS Islamabad\
+**Occupation:** junior programmer
 
-I write TypeScript and React, ship on Cloudflare Workers, and spend too long teaching browsers to render things they were never meant to. Three.js handles the haunting.
+I'm YOUR NAME. I write TypeScript, React and Python, ship on Cloudflare Workers, and teach browsers to render things they should have left buried. Three.js handles the haunting. Lately I've been studying how systems break, usually long after the lights go out.
 
-- TypeScript and React, in daylight and in the dark
-- Three.js, for the things that move on their own
-- Open source, because someone already bled for it
+Every new repo is another room in the house. Some of the doors don't close.
 
-Libraries. Always libraries.
+<div align="center">
+  <img src="assets/claw-divider.svg" alt="" width="100%" />
+</div>
 
-### present status
+### the graveyard
 
-- Second semester, Computer Science — COMSATS Islamabad
-- **CS50P** — Introduction to Programming with Python, Harvard
-- **CS50x** — Introduction to Computer Science, Harvard
-- Building **[REELMATES](https://reelmates.freebuff.page)** and losing to the compiler
+<div align="center">
+  <img src="assets/graveyard.svg" alt="Gravestones: CS50x completed, CS50P completed, CITE 26 web dev hackathon with no win, Google cybersecurity course in progress" width="100%" />
+</div>
+
+- **CS50x**, Introduction to Computer Science, Harvard. Completed.
+- **CS50P**, Introduction to Programming with Python, Harvard. Completed.
+- **Google Cybersecurity** course. In progress, shovel still in hand.
+- **CITE 26** hackathon, web development. Didn't win. Came back anyway.
+
+<div align="center">
+  <img src="assets/claw-divider.svg" alt="" width="100%" />
+</div>
 
 <img align="right" width="150" src="assets/mask.png" alt="A pale face in a dark hood, watching" />
 
-### interests
+### obsessions
 
 Machine learning and cybersecurity. One teaches a model to see. The other finds out what it refuses to.
 
@@ -37,25 +47,53 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
 - Vulnerabilities that were there all along
 - Both, at three in the morning
 
-### stack
-
-<img src="assets/stack.svg" alt="Tech stack: TypeScript, Python, React, Node.js, Three.js, Vite, Cloudflare Workers and SQLite, each lit like a small amber lantern" width="100%" />
+### instruments
 
 <div align="center">
-  <img src="assets/stats.svg" alt="Profile statistics: repositories, followers, commits this year, stars and most used languages" width="100%" />
+  <img src="assets/stack.svg" alt="Tech stack: TypeScript, Python, React, Node.js, Three.js, Vite, Cloudflare Workers and SQLite" width="100%" />
+</div>
+
+<div align="center">
+  <img src="assets/claw-divider.svg" alt="" width="100%" />
+</div>
+
+### vital signs
+
+<div align="center">
+  <img src="assets/stats.svg" alt="Profile statistics" width="100%" />
+</div>
+
+<div align="center">
   <img src="assets/calendar.svg" alt="Contribution calendar with current and longest streak" width="100%" />
+</div>
+
+<div align="center">
+  <img src="assets/claw-divider.svg" alt="" width="100%" />
 </div>
 
 <img align="right" width="108" src="assets/blood.png" alt="" />
 
-### featured
+### the main specimen
 
-**[REELMATES](https://reelmates.freebuff.page)** — a private cinema club for friends, running live at [reelmates.freebuff.page](https://reelmates.freebuff.page). Shared calendar, TMDB search, watch history, and a 3D movie diary that opens like a book.
+**[REELMATES](https://reelmates.freebuff.page)** is a private cinema club for friends, running live. It has a shared calendar, TMDB search, watch history, and a 3D movie diary that opens like a book. Some entries were not written by any of us.
 
 <div align="center">
   <a href="https://reelmates.freebuff.page">
-    <img src="assets/reelmates.svg" alt="REELMATES — TypeScript, React and Three.js cinema club" width="100%" />
+    <img src="assets/reelmates.svg" alt="REELMATES, a TypeScript, React and Three.js cinema club" width="100%" />
   </a>
+</div>
+
+<!-- MORE REPOS: remove these comment marks and fill in your own.
+### other rooms
+
+- **[repo name](repo link)**: what it does, in one line.
+- **[repo name](repo link)**: what it does, in one line.
+-->
+
+<div align="center">
   <img src="assets/crows.svg" alt="" width="100%" />
-  <sub>the build passes. that doesn't mean it's safe.</sub>
+</div>
+
+<div align="center">
+  <img src="assets/footer.svg" alt="The build passes. It is behind you." width="100%" />
 </div>
