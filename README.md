@@ -20,32 +20,13 @@ I write Java, C and Python, and I build for the web. For now I do the web part w
   <img src="assets/pulse.svg" alt="" width="100%" />
 </div>
 
-<img align="right" width="108" src="assets/blood.png" alt="" />
-
 ### projects
 
 <div align="center">
-  <a href="https://reelmates.freebuff.page">
-    <img src="assets/reelmates.svg?v=3" alt="REELMATES, a private cinema club for friends" width="100%" />
-  </a>
-</div>
-
-<div align="center">
-  <a href="https://github.com/errorxfatir/orbit-campusflow">
-    <img src="assets/orbit-campusflow.svg?v=3" alt="Orbit CampusFlow, student portal and admin dashboard" width="100%" />
-  </a>
-</div>
-
-<div align="center">
-  <a href="https://github.com/errorxfatir/walle-object-detection-robot">
-    <img src="assets/walle-object-detection-robot.svg?v=3" alt="WALL-E object detection robot" width="100%" />
-  </a>
-</div>
-
-<div align="center">
-  <a href="https://github.com/errorxfatir/one-bullet-left">
-    <img src="assets/one-bullet-left.svg?v=3" alt="One Bullet Left, a game with enemy waves and bouncing bullets" width="100%" />
-  </a>
+  <a href="https://reelmates.freebuff.page"><img src="assets/reelmates.svg?v=4" alt="REELMATES, a private cinema club" width="49%" /></a>
+  <a href="https://github.com/errorxfatir/orbit-campusflow"><img src="assets/orbit-campusflow.svg?v=4" alt="Orbit CampusFlow, student portal and admin dashboard" width="49%" /></a>
+  <a href="https://github.com/errorxfatir/walle-object-detection-robot"><img src="assets/walle-object-detection-robot.svg?v=4" alt="WALL-E object detection robot" width="49%" /></a>
+  <a href="https://github.com/errorxfatir/one-bullet-left"><img src="assets/one-bullet-left.svg?v=4" alt="One Bullet Left, a wave shooter with bouncing bullets" width="49%" /></a>
 </div>
 
 <div align="center">
@@ -69,7 +50,7 @@ I write Java, C and Python, and I build for the web. For now I do the web part w
 ### courses and events
 
 <div align="center">
-  <img src="assets/graveyard.svg?v=2" alt="Gravestones: CS50x completed, CS50P completed, CITE 26 web dev hackathon, Google cybersecurity course in progress" width="100%" />
+  <img src="assets/graveyard.svg?v=4" alt="Gravestones: CS50x completed, CS50P completed, CITE 26 web dev hackathon, Google cybersecurity course in progress" width="100%" />
 </div>
 
 - **CS50x**, Introduction to Computer Science, Harvard. Completed.
@@ -114,5 +95,5 @@ Machine learning and cybersecurity. One teaches a model to see. The other finds 
 </div>
 
 <div align="center">
-  <img src="assets/footer.svg?v=2" alt="The build passes. That does not mean it is safe." width="100%" />
+  <img src="assets/footer.svg?v=4" alt="The build passes. That does not mean it is safe." width="100%" />
 </div>
